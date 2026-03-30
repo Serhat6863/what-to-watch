@@ -1,0 +1,176 @@
+:host {
+  display: block;
+  height: 100%;
+}
+
+/* ── Card shell ─────────────────────────────────────────── */
+.movie-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--card-bg, #1e2130);
+  border: 1px solid var(--card-border, #2a2d3e);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.movie-card:hover,
+.movie-card:focus-within {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+}
+
+/* ── Poster link & image ────────────────────────────────── */
+.movie-card__link {
+  display: block;
+  position: relative;
+  text-decoration: none;
+  outline: none;
+}
+
+.movie-card__link:focus-visible {
+  outline: 2px solid #01b4e4;
+  outline-offset: -2px;
+}
+
+.movie-card__poster-wrapper {
+  position: relative;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  background: #2a2d3e;
+}
+
+.movie-card__poster {
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.movie-card:hover .movie-card__poster {
+  transform: scale(1.06);
+}
+
+/* ── No-poster placeholder ──────────────────────────────── */
+.movie-card__no-poster {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.movie-card__no-poster-text {
+  font-size: 0.8rem;
+  color: #6b7280;
+  letter-spacing: 0.03em;
+}
+
+/* ── Overlay gradient ───────────────────────────────────── */
+.movie-card__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.65) 0%, transparent 55%);
+  pointer-events: none;
+}
+
+/* ── Info section ───────────────────────────────────────── */
+.movie-card__info {
+  padding: 0.75rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.movie-card__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.movie-card__title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #f1f5f9;
+  margin: 0;
+  line-height: 1.35;
+  flex: 1;
+  /* Clamp to 2 lines */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ── Rating badge ───────────────────────────────────────── */
+.movie-card__rating {
+  flex-shrink: 0;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.2rem 0.45rem;
+  border-radius: 4px;
+  line-height: 1.4;
+}
+
+.rating--high {
+  background: #21d07a;
+  color: #0a1628;
+}
+
+.rating--medium {
+  background: #d2a600;
+  color: #0a1628;
+}
+
+.rating--low {
+  background: #db2360;
+  color: #ffffff;
+}
+
+/* ── Year ───────────────────────────────────────────────── */
+.movie-card__year {
+  font-size: 0.75rem;
+  color: #94a3b8;
+  margin: 0;
+}
+
+/* ── Watchlist button ───────────────────────────────────── */
+.movie-card__watchlist-btn {
+  margin-top: auto;
+  padding: 0.4rem 0.8rem;
+  background: transparent;
+  border: 1px solid #01b4e4;
+  color: #01b4e4;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  align-self: flex-start;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.movie-card__watchlist-btn:hover {
+  background: #01b4e4;
+  color: #0a1628;
+}
+
+.movie-card__watchlist-btn:focus-visible {
+  outline: 2px solid #01b4e4;
+  outline-offset: 2px;
+  background: #01b4e4;
+  color: #0a1628;
+}
+
+.movie-card__watchlist-btn--active {
+  background: rgba(1, 180, 228, 0.12);
+  border-color: #01b4e4;
+  color: #01b4e4;
+}
+
+.movie-card__watchlist-btn--active:hover,
+.movie-card__watchlist-btn--active:focus-visible {
+  background: #db2360;
+  border-color: #db2360;
+  color: #fff;
+}

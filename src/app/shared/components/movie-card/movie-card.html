@@ -1,0 +1,49 @@
+<article class="movie-card" [attr.aria-label]="movie().title">
+  <a
+    [routerLink]="['/movies', movie().id]"
+    class="movie-card__link"
+    tabindex="0"
+  >
+    <div class="movie-card__poster-wrapper">
+      @if (movie().poster_path) {
+        <img
+          [ngSrc]="movie().poster_path"
+          [alt]="movie().title + ' poster'"
+          fill
+          sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 20vw"
+          class="movie-card__poster"
+        />
+      } @else {
+        <div class="movie-card__no-poster" role="img" aria-label="No poster available">
+          <span class="movie-card__no-poster-text">No poster</span>
+        </div>
+      }
+    </div>
+    <div class="movie-card__overlay" aria-hidden="true"></div>
+  </a>
+
+  <div class="movie-card__info">
+    <div class="movie-card__header">
+      <h3 class="movie-card__title">{{ movie().title }}</h3>
+      <span
+        [class]="'movie-card__rating ' + ratingClass()"
+        [attr.aria-label]="'Rating: ' + (movie().vote_average | number:'1.1-1') + ' out of 10'"
+      >
+        &#9733; {{ movie().vote_average | number:'1.1-1' }}
+      </span>
+    </div>
+    <p class="movie-card__year">{{ releaseYear() }}</p>
+    <button
+      type="button"
+      [class]="'movie-card__watchlist-btn' + (inWatchlist() ? ' movie-card__watchlist-btn--active' : '')"
+      (click)="onAddToWatchlist($event)"
+      [attr.aria-label]="(inWatchlist() ? 'Remove ' : 'Add ') + movie().title + (inWatchlist() ? ' from' : ' to') + ' watchlist'"
+    >
+      @if (inWatchlist()) {
+        <span aria-hidden="true">&#10003;</span> In Watchlist
+      } @else {
+        <span aria-hidden="true">+</span> Watchlist
+      }
+    </button>
+  </div>
+</article>

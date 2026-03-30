@@ -1,0 +1,67 @@
+<section class="hero" [attr.aria-label]="'Film en vedette : ' + movie().title">
+
+  <!-- Backdrop -->
+  <div class="hero__backdrop-wrapper">
+    @if (movie().backdrop_path) {
+      <img
+        [ngSrc]="movie().backdrop_path"
+        [alt]="movie().title + ' backdrop'"
+        fill
+        sizes="100vw"
+        priority
+        class="hero__backdrop"
+      />
+    }
+    <div class="hero__gradient" aria-hidden="true"></div>
+  </div>
+
+  <!-- Content -->
+  <div class="hero__content container">
+    <div class="hero__text">
+
+      <h1 class="hero__title" id="hero-title">{{ movie().title }}</h1>
+
+      <div class="hero__meta">
+        <span
+          class="hero__rating"
+          [attr.aria-label]="'Note : ' + ratingFormatted() + ' sur 10'"
+        >
+          &#9733; {{ ratingFormatted() }}
+        </span>
+        @if (releaseYear()) {
+          <span class="hero__year" aria-label="Année de sortie : {{ releaseYear() }}">
+            {{ releaseYear() }}
+          </span>
+        }
+      </div>
+
+      @if (truncatedOverview()) {
+        <p class="hero__overview">{{ truncatedOverview() }}</p>
+      }
+
+      <div class="hero__actions">
+        <a
+          [routerLink]="['/movies', movie().id]"
+          class="hero__btn hero__btn--primary"
+          [attr.aria-label]="'Voir le détail de ' + movie().title"
+        >
+          &#9654; Voir le détail
+        </a>
+        <button
+          type="button"
+          [class]="'hero__btn hero__btn--secondary' + (inWatchlist() ? ' hero__btn--saved' : '')"
+          (click)="toggleWatchlist()"
+          [attr.aria-label]="(inWatchlist() ? 'Retirer ' : 'Ajouter ') + movie().title + (inWatchlist() ? ' de la' : ' à la') + ' watchlist'"
+        >
+          @if (inWatchlist()) {
+            &#10003; Ma liste
+          } @else {
+            + Ma liste
+          }
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+</section>

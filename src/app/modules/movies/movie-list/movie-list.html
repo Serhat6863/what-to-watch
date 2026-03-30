@@ -1,0 +1,52 @@
+<!-- Hero skeleton while loading -->
+@if (loading()) {
+  <div
+    class="hero-skeleton skeleton"
+    role="status"
+    aria-label="Chargement en cours"
+    aria-busy="true"
+  ></div>
+} @else if (movies().length > 0) {
+  <app-hero-banner [movie]="movies()[0]" />
+}
+
+<!-- Movie grid -->
+<section class="movie-list" aria-labelledby="movie-list-heading">
+  <h2 id="movie-list-heading" class="movie-list__heading">Tendances de la semaine</h2>
+
+  @if (loading()) {
+    <div class="movie-list__grid" aria-hidden="true">
+      @for (item of skeletonItems; track item) {
+        <div class="skeleton-card" aria-hidden="true">
+          <div class="skeleton-poster skeleton"></div>
+          <div class="skeleton-info">
+            <div class="skeleton-line skeleton skeleton-line--title"></div>
+            <div class="skeleton-line skeleton skeleton-line--year"></div>
+            <div class="skeleton-line skeleton skeleton-line--btn"></div>
+          </div>
+        </div>
+      }
+    </div>
+  } @else if (error()) {
+    <div class="movie-list__error" role="alert">
+      <p class="movie-list__error-msg">{{ error() }}</p>
+      <button type="button" class="movie-list__retry-btn" (click)="reload()">
+        Réessayer
+      </button>
+    </div>
+  } @else if (movies().length === 0) {
+    <p class="movie-list__empty">Aucun film trouvé.</p>
+  } @else {
+    <ul class="movie-list__grid" role="list">
+      @for (movie of movies(); track movie.id) {
+        <li role="listitem">
+          <app-movie-card
+            [movie]="movie"
+            [inWatchlist]="watchlistService.watchlistIds().has(movie.id)"
+            (addToWatchlist)="onAddToWatchlist($event)"
+          />
+        </li>
+      }
+    </ul>
+  }
+</section>

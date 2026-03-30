@@ -1,0 +1,154 @@
+/* ── Hero skeleton ──────────────────────────────────────── */
+.hero-skeleton {
+  width: 100%;
+  min-height: min(56vw, 85vh);
+}
+
+/* ── Movie list section ─────────────────────────────────── */
+.movie-list {
+  padding: 1.5rem 1rem;
+}
+
+/* ── Section heading ────────────────────────────────────── */
+.movie-list__heading {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #f1f5f9;
+  margin: 0 0 1.25rem;
+  padding-left: 0.5rem;
+  border-left: 3px solid #01b4e4;
+}
+
+/* ── Grid ───────────────────────────────────────────────── */
+.movie-list__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 1rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+@media (min-width: 640px) {
+  .movie-list__grid {
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .movie-list__grid {
+    grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+    gap: 1.25rem;
+  }
+}
+
+/* ── Skeleton cards ─────────────────────────────────────── */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton-card {
+  border-radius: 8px;
+  overflow: hidden;
+  background: #1e2130;
+  border: 1px solid #2a2d3e;
+}
+
+.skeleton-poster {
+  aspect-ratio: 2 / 3;
+  background: linear-gradient(
+    90deg,
+    #2a2d3e 25%,
+    #353850 50%,
+    #2a2d3e 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.6s ease-in-out infinite;
+}
+
+.skeleton-info {
+  padding: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.skeleton-line {
+  border-radius: 4px;
+  background: linear-gradient(
+    90deg,
+    #2a2d3e 25%,
+    #353850 50%,
+    #2a2d3e 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.6s ease-in-out infinite;
+}
+
+.skeleton-line--title {
+  height: 0.875rem;
+  width: 85%;
+}
+
+.skeleton-line--year {
+  height: 0.75rem;
+  width: 40%;
+}
+
+.skeleton-line--btn {
+  height: 1.75rem;
+  width: 60%;
+  margin-top: 0.25rem;
+}
+
+/* ── Error state ────────────────────────────────────────── */
+.movie-list__error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 3rem 1rem;
+  text-align: center;
+}
+
+.movie-list__error-msg {
+  color: #f87171;
+  font-size: 1rem;
+  margin: 0;
+}
+
+.movie-list__retry-btn {
+  padding: 0.5rem 1.5rem;
+  background: transparent;
+  border: 1px solid #01b4e4;
+  color: #01b4e4;
+  border-radius: 4px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.movie-list__retry-btn:hover,
+.movie-list__retry-btn:focus-visible {
+  background: #01b4e4;
+  color: #0a1628;
+}
+
+.movie-list__retry-btn:focus-visible {
+  outline: 2px solid #01b4e4;
+  outline-offset: 2px;
+}
+
+/* ── Empty state ────────────────────────────────────────── */
+.movie-list__empty {
+  color: #94a3b8;
+  text-align: center;
+  padding: 3rem 1rem;
+  margin: 0;
+}

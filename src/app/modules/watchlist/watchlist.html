@@ -1,0 +1,29 @@
+<section class="watchlist" aria-labelledby="watchlist-heading">
+  <header class="watchlist__header">
+    <h2 id="watchlist-heading" class="watchlist__title">My Watchlist</h2>
+    @if (watchlistService.count() > 0) {
+      <span class="watchlist__count" aria-label="{{ watchlistService.count() }} movies saved">
+        {{ watchlistService.count() }} {{ watchlistService.count() === 1 ? 'movie' : 'movies' }}
+      </span>
+    }
+  </header>
+
+  @if (watchlistService.watchlist().length === 0) {
+    <div class="watchlist__empty" role="status">
+      <p class="watchlist__empty-msg">Your watchlist is empty.</p>
+      <a routerLink="/" class="watchlist__browse-link">Browse trending movies</a>
+    </div>
+  } @else {
+    <ul class="watchlist__grid" role="list">
+      @for (movie of watchlistService.watchlist(); track movie.id) {
+        <li role="listitem">
+          <app-movie-card
+            [movie]="movie"
+            [inWatchlist]="true"
+            (addToWatchlist)="onRemove($event)"
+          />
+        </li>
+      }
+    </ul>
+  }
+</section>

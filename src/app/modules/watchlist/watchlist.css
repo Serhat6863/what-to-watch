@@ -1,0 +1,84 @@
+.watchlist {
+  padding: 1.5rem 1rem;
+}
+
+/* ── Header ─────────────────────────────────────────────── */
+.watchlist__header {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.watchlist__title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #f1f5f9;
+  margin: 0;
+  padding-left: 0.5rem;
+  border-left: 3px solid #01b4e4;
+}
+
+.watchlist__count {
+  font-size: 0.8rem;
+  color: #94a3b8;
+}
+
+/* ── Grid ───────────────────────────────────────────────── */
+.watchlist__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 1rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+@media (min-width: 640px) {
+  .watchlist__grid {
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .watchlist__grid {
+    grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+    gap: 1.25rem;
+  }
+}
+
+/* ── Empty state ────────────────────────────────────────── */
+.watchlist__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 4rem 1rem;
+  text-align: center;
+}
+
+.watchlist__empty-msg {
+  color: #94a3b8;
+  font-size: 1rem;
+  margin: 0;
+}
+
+.watchlist__browse-link {
+  padding: 0.6rem 1.4rem;
+  background: #01b4e4;
+  color: #0a1628;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.watchlist__browse-link:hover {
+  background: #0299c7;
+}
+
+.watchlist__browse-link:focus-visible {
+  outline: 2px solid #01b4e4;
+  outline-offset: 3px;
+}

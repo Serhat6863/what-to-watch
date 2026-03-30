@@ -1,0 +1,118 @@
+@if (loading()) {
+  <div class="movie-detail__skeleton" role="status" aria-label="Loading movie details" aria-busy="true">
+    <div class="skeleton-hero"></div>
+    <div class="skeleton-body">
+      <div class="skeleton-poster"></div>
+      <div class="skeleton-info">
+        <div class="skeleton-line skeleton-line--title"></div>
+        <div class="skeleton-line skeleton-line--tagline"></div>
+        <div class="skeleton-line skeleton-line--stats"></div>
+      </div>
+    </div>
+    <div class="skeleton-overview">
+      <div class="skeleton-line skeleton-line--full"></div>
+      <div class="skeleton-line skeleton-line--full"></div>
+      <div class="skeleton-line skeleton-line--half"></div>
+    </div>
+  </div>
+} @else if (error()) {
+  <div class="movie-detail__error" role="alert">
+    <p class="movie-detail__error-msg">{{ error() }}</p>
+    <button type="button" class="btn-secondary" (click)="goBack()">
+      &#8592; Go back
+    </button>
+  </div>
+} @else if (movie()) {
+  <article class="movie-detail" [attr.aria-label]="movie()!.title">
+
+    <!-- Hero backdrop -->
+    <div class="movie-detail__hero">
+      @if (movie()!.backdrop_path) {
+        <img
+          [ngSrc]="movie()!.backdrop_path"
+          [alt]="movie()!.title + ' backdrop'"
+          fill
+          sizes="100vw"
+          priority
+          class="movie-detail__backdrop"
+        />
+      }
+      <div class="movie-detail__hero-overlay" aria-hidden="true"></div>
+    </div>
+
+    <!-- Main content -->
+    <div class="movie-detail__content">
+
+      <!-- Poster -->
+      @if (movie()!.poster_path) {
+        <img
+          [ngSrc]="movie()!.poster_path"
+          [alt]="movie()!.title + ' poster'"
+          width="185"
+          height="278"
+          class="movie-detail__poster"
+        />
+      }
+
+      <!-- Info -->
+      <div class="movie-detail__info">
+        <h1 class="movie-detail__title">{{ movie()!.title }}</h1>
+
+        @if (movie()!.tagline) {
+          <p class="movie-detail__tagline">{{ movie()!.tagline }}</p>
+        }
+
+        <div class="movie-detail__stats">
+          <span
+            [class]="'movie-detail__rating ' + ratingClass()"
+            [attr.aria-label]="'Rating: ' + (movie()!.vote_average | number:'1.1-1') + ' out of 10'"
+          >
+            &#9733; {{ movie()!.vote_average | number:'1.1-1' }}
+          </span>
+          <span class="movie-detail__year">{{ releaseYear() }}</span>
+          @if (runtimeFormatted()) {
+            <span class="movie-detail__runtime" aria-label="Runtime: {{ runtimeFormatted() }}">
+              {{ runtimeFormatted() }}
+            </span>
+          }
+        </div>
+
+        @if (movie()!.genres?.length) {
+          <ul class="movie-detail__genres" role="list" aria-label="Genres">
+            @for (genre of movie()!.genres; track genre.id) {
+              <li class="movie-detail__genre-tag">{{ genre.name }}</li>
+            }
+          </ul>
+        }
+      </div>
+    </div>
+
+    <!-- Overview -->
+    @if (movie()!.overview) {
+      <section class="movie-detail__overview-section" aria-labelledby="overview-heading">
+        <h2 id="overview-heading" class="movie-detail__section-heading">Overview</h2>
+        <p class="movie-detail__overview">{{ movie()!.overview }}</p>
+      </section>
+    }
+
+    <!-- Actions -->
+    <div class="movie-detail__actions">
+      <button
+        type="button"
+        [class]="inWatchlist() ? 'btn-primary btn-primary--active' : 'btn-primary'"
+        (click)="onAddToWatchlist()"
+        [attr.aria-label]="(inWatchlist() ? 'Remove ' : 'Add ') + movie()!.title + (inWatchlist() ? ' from' : ' to') + ' watchlist'"
+      >
+        @if (inWatchlist()) {
+          &#10003; In Watchlist
+        } @else {
+          + Add to Watchlist
+        }
+      </button>
+      <button type="button" class="btn-secondary" (click)="goBack()">
+        &#8592; Back
+      </button>
+    </div>
+
+  </article>
+}
